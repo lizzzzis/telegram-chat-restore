@@ -23,6 +23,8 @@ xcrun simctl status_bar "$ALICE_UDID" clear
 
 [DynamicPerspective.swift](DynamicPerspective.swift) combines both continuous recordings on one playback clock. It can even out short bursts of opening transition frames. It accelerates typing by 2.5× for Jane and 2.2× for Alice and uses short speed ramps around taps. Jane taps the message field once. When the simulator pauses on its first keyboard launch, the renderer moves that pause before the touch. It samples the recorded keyboard motion at 60 fps, starting with the frame that shows the caret and the first upward movement together. If the motion cannot be identified, the renderer keeps the normal playback schedule. The phone tilts on the send and restore buttons. Touch indicators, bubbles, sheets and the Metal effect come from the app. The presentation is silent.
 
+The iOS 27.2 Simulator captures the Home indicator on Jane’s dark screen. The renderer removes it from the exported video using nearby pixels from each frame. This correction covers only the 144 × 5 pt strip in the bottom safe area of Jane’s display. The source recordings and system gestures stay unchanged.
+
 To rerender from a new capture, set `CAPTURE` to the directory containing Jane.mp4, Jane.txt, Alice.mp4 and Alice.txt. The command writes to a new temporary directory.
 
 ```sh

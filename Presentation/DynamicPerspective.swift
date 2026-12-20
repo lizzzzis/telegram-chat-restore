@@ -94,7 +94,77 @@ func hardware(_ dark:Bool)->CIImage {
     }.transformed(by:CGAffineTransform(translationX:-CGFloat(inset),y:-CGFloat(inset)))
 }
 
+// The iOS 27.2 Simulator burns the translucent Home indicator into Jane's
+// recording even when automatic hiding is requested. Correct only its 144 x 5 pt
+// footprint in the bottom safe area of a 402 x 874 pt @3x capture.
+func withoutHomeIndicator(_ display: CIImage) -> CIImage {
+    let area = CGRect(x: 387, y: 24, width: 432, height: 15)
+    let margin = 12
+    let sample = area.insetBy(dx: -CGFloat(margin), dy: -5)
+    let width = Int(area.width), stride = 4 * Int(sample.width)
+    var rgba = [UInt8](repeating: 0, count: stride * Int(sample.height))
+    ci.render(display, toBitmap: &rgba, rowBytes: stride, bounds: sample, format: .RGBA8, colorSpace: space)
+    let src = rgba
+    func pixel(_ x: Int, _ y: Int, _ c: Int = 1) -> Int { Int(src[y * stride + (x + margin) * 4 + c]) }
+    // Estimate the underlying tones from the two untouched edges. Preserve
+    // lettering and wallpaper detail by normalizing the contrast on each row.
+    func levels(_ y: Int, _ c: Int) -> [Int] {
+        (8..<(width - 8)).map { pixel($0, y, c) }.sorted()
+    }
+    let top = (0...2).map { levels(2, $0) }, bottom = (0...2).map { levels(22, $0) }
+    let surface = max(top[1][65], bottom[1][65]) > 25
+    let ink = !surface && max(top[1][390], bottom[1][390]) > 104
+    let contrast = levels(12, 1)[65] - (top[1][65] + bottom[1][65]) / 2
+    guard contrast > 7 || ink || surface else { return display }
+    // Keys move through the safe area while the keyboard opens. Sample them
+    // vertically. Read the bottom edge of the confirmation sheet horizontally.
+    let keyboard = surface && max(top[1][390], bottom[1][390]) > 54
+    // Follow the darker falloff in the wallpaper across the phone.
+    let wallpaper = (0...2).map { channel in
+        (0..<9).map { zone in
+            let i = zone * 48
+            let row = (i..<(i + 48)).map { pixel($0, 2, channel) }
+            let other = (i..<(i + 48)).map { pixel($0, 22, channel) }
+            return Double((row + other).sorted()[32])
+        }
+    }
+    for y in 5..<20 {
+        let row = levels(y, 1)
+        let fraction = Double(y - 4) / 16
+        let strength = max(0.0, 7.5 - sqrt(max(0, 56.25 - pow(Double(y - 12), 2))))
+        let gain = ink ? 146.0 / Double(max(35, row[395] - row[115])) : 2.65
+        let paper = (0...2).map { (pixel(-8, y, $0) + pixel(width + 8, y, $0)) / 2 }
+        for x in 0..<width {
+            let edge = min(x, width - x - 1)
+            let coverage = min(1.0, max(0, 1.65 + Double(edge) - strength))
+            if coverage == 0 { continue }
+            let local = min(width - 21, max(20, x))
+            let base = surface || ink ? row[115] : (local-20...local+20).map { pixel($0, y) }.sorted()[12]
+            let detail = Double(max(0, pixel(x, y) - base - 1)) * gain
+            for c in 0..<3 {
+                let above = keyboard ? pixel(x, 4, c) : top[c][80]
+                let below = keyboard ? pixel(x, 20, c) : bottom[c][80]
+                let background = keyboard && abs(above - below) > 85
+                    ? Double(min(above, below))
+                    : Double(above) + fraction * Double(below - above)
+                let weight = ink ? 1.0 : [0.64, 1.0, 1.75][c]
+                let tone = ink ? background : wallpaper[c][x / 48]
+                let corrected = surface ? (keyboard ? background : Double(paper[c])) : tone + weight * detail
+                let v = corrected * coverage + Double(pixel(x, y, c)) * (1 - coverage)
+                rgba[y * stride + (x + margin) * 4 + c] = UInt8(clamping: Int(v.rounded()))
+            }
+        }
+    }
+    let strip = CIImage(bitmapData: Data(rgba), bytesPerRow: stride, size: sample.size,
+                        format: .RGBA8, colorSpace: space)
+        .transformed(by: CGAffineTransform(translationX: sample.minX, y: sample.minY))
+    // Include a few unchanged pixels beyond the correction. The perspective
+    // transform then samples a clean edge even at fractional coordinates.
+    return strip.cropped(to: area.insetBy(dx: -3, dy: -3)).composited(over: display)
+}
+
 final class Phone {
+    let hideHomeIndicator: Bool
     let reader:AVAssetReader
     let output:AVAssetReaderTrackOutput
     var next:CMSampleBuffer?
@@ -113,6 +183,7 @@ final class Phone {
         output=AVAssetReaderTrackOutput(track:track,outputSettings:[kCVPixelBufferPixelFormatTypeKey as String:kCVPixelFormatType_420YpCbCr8BiPlanarVideoRange])
         output.alwaysCopiesSampleData=false
         reader.add(output)
+        hideHomeIndicator = name == "Jane"
         shell=hardware(name=="Jane")
         var data=[String:Double]()
         for row in try String(contentsOf:root.appendingPathComponent(name+".txt"),encoding:.utf8).split(separator:"\n") {
@@ -132,7 +203,8 @@ final class Phone {
             count+=1
         }
         if let latest=newest,let pb=CMSampleBufferGetImageBuffer(latest) {
-            let display=CIImage(cvPixelBuffer:pb)
+            let recorded = CIImage(cvPixelBuffer: pb)
+            let display = hideHomeIndicator ? withoutHomeIndicator(recorded) : recorded
             image=display.applyingFilter("CIBlendWithAlphaMask",parameters:[kCIInputBackgroundImageKey:shell,kCIInputMaskImageKey:mask])
                 .cropped(to:shell.extent)
         }
