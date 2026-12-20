@@ -250,10 +250,131 @@ func readPush(_ hit:Double) throws -> [Double] {
           start<hit+0.110,finish<hit+0.51 else {return []}
     return samples
 }
+// Detect the caret and distinct positions of the iOS keyboard in Jane's recording.
+struct KeyboardFrames {
+    let caret: Double
+    let rise: [Double]
+    let key: Double
+}
+func readKeyboard(_ url: URL, hit: Double, firstKey: Double) throws -> KeyboardFrames? {
+    guard firstKey > hit + 0.5 else { return nil }
+    let asset = AVURLAsset(url: url)
+    let reader = try AVAssetReader(asset: asset)
+    let stream = AVAssetReaderTrackOutput(track: asset.tracks(withMediaType: .video)[0],
+        outputSettings: [kCVPixelBufferPixelFormatTypeKey as String: kCVPixelFormatType_32BGRA])
+    reader.timeRange = CMTimeRange(start: CMTime(seconds: hit - 0.18, preferredTimescale: 60000),
+                                    end: CMTime(seconds: firstKey + 0.09, preferredTimescale: 60000))
+    stream.alwaysCopiesSampleData = false
+    reader.add(stream)
+    guard reader.startReading() else { return nil }
+    var caret: Double?
+    var positions: [Double] = [], last: [Int] = []
+    while let sample = stream.copyNextSampleBuffer(), let pb = CMSampleBufferGetImageBuffer(sample) {
+        let t = CMSampleBufferGetPresentationTimeStamp(sample).seconds
+        CVPixelBufferLockBaseAddress(pb, .readOnly)
+        defer { CVPixelBufferUnlockBaseAddress(pb, .readOnly) }
+        let base = CVPixelBufferGetBaseAddress(pb)!.assumingMemoryBound(to: UInt8.self)
+        guard CVPixelBufferGetWidth(pb) == 1206, CVPixelBufferGetHeight(pb) == 2622 else { return nil }
+        let pitch = CVPixelBufferGetBytesPerRow(pb)
+        // Portrait iPhone 17 Pro. Measure the vertical accent stroke at the start of the composer.
+        var height = 0
+        if caret == nil {
+            for x in 200...265 {
+                var n = 0
+                for y in 2340...2490 {
+                    let p = base.advanced(by: y * pitch + x * 4)
+                    if Int(p[0]) > 155 && Int(p[0]) - Int(p[2]) > 105 && Int(p[0]) - Int(p[1]) > 38 { n += 1 }
+                }
+                height = max(n, height)
+            }
+        }
+        var grid = [Int]()
+        grid.reserveCapacity(13000)
+        for y in stride(from: 1630, to: 2616, by: 6) {
+            for x in stride(from: 600, to: 1120, by: 7) { grid.append(Int(base[y * pitch + 4*x + 1])) }
+        }
+        if last.isEmpty {last = grid; continue}
+        let energy = Double(zip(grid, last).reduce(0){$0 + abs($1.0 - $1.1)}) / Double(grid.count)
+
+        if caret == nil && height > 34 && t > hit-0.08 { caret = t }
+        // The left side contains the touch ring. Measure the keyboard only on the right.
+        guard energy > (positions.isEmpty ? 1.15 : 0.37) else { continue }
+        last = grid
+        guard let caret else { continue }
+        // A distinct key pop follows the last settled position. Leave the key
+        // itself and all later events on the original presentation clock.
+        if let end = positions.last, t-end > 0.07 {
+            guard (16...34).contains(positions.count), positions[0]-caret > 0.065,
+                  abs(firstKey-t) < 0.16 else { return nil }
+            return KeyboardFrames(caret: caret, rise: positions, key: t)
+        }
+        positions.append(t)
+    }
+    return nil
+}
+
+// Re-space only the idle wait and the first software-keyboard transition.
+// Use real frames in capture order. Neither the caret nor the keys are drawn here.
+struct FocusTiming {
+    let capture: KeyboardFrames
+    let keyboardFrame: Int
+    let leadIn: Double
+    let firstKeyFrame: Int
+    private let tapFrames = 10
+    var contact: Double { Double(keyboardFrame - tapFrames / 2) / 60 }
+
+    init?(_ capture: KeyboardFrames) {
+        // Simulators sometimes deliver several positions in one frame interval.
+        // Sample the rise at 60 Hz. Keep the first visible motion and final position.
+        let steps = capture.rise
+        guard let start = steps.first, let end = steps.last,
+              (0.25...0.52).contains(end - start) else { return nil }
+        let count = min(24, steps.count)
+        var samples = [Double]()
+        for frame in 0..<count {
+            let time = start + (end - start) * Double(frame) / Double(count - 1)
+            let closest = steps.min { abs($0 - time) < abs($1 - time) }!
+            samples.append(closest)
+        }
+        let key = Int(ceil(edit(capture.key) * 60))
+        let rise = key - 2 - samples.count
+        guard Double(rise)/60 > edit(capture.caret),
+              Double(rise)/60 < edit(capture.caret) + 0.95 else { return nil }
+        self.capture = KeyboardFrames(caret: capture.caret, rise: samples, key: capture.key)
+        keyboardFrame = rise
+        firstKeyFrame = key
+        leadIn = edit(capture.caret - 0.62)
+    }
+
+    func mediaTime(_ t: Double, nominal: Double) -> Double {
+        let index = Int((t * 60).rounded())
+        guard t >= leadIn, index < firstKeyFrame else { return nominal }
+        let touch = Double(keyboardFrame - tapFrames) / 60
+        if t < touch {
+            // Keep the reading pause before the touch, while the chat is still.
+            return capture.caret - 0.62 + 0.18 * (t - leadIn) / (touch - leadIn)
+        }
+        if index < keyboardFrame {
+            let progress = (t - touch) * 60 / Double(tapFrames)
+            return capture.caret - 0.44 * (1 - progress)
+        }
+        // The first moving frame already contains the native insertion point.
+        let step = min(index - keyboardFrame, capture.rise.count - 1)
+        return capture.rise[step] + 0.00001
+    }
+}
+let focusTiming = (try? readKeyboard(root.appendingPathComponent("Jane.mp4"),
+                                      hit: jTime("typing"), firstKey: jTime("key-1"))).flatMap(FocusTiming.init)
+if let timing = focusTiming {
+    print("Jane focus frames",timing.contact,timing.keyboardFrame,timing.firstKeyFrame,
+          "steps",timing.capture.rise.count,"raw",timing.capture.caret,timing.capture.rise[0])
+}
+
 let push=try readPush(jTime("open"))
 let firstPush=Int(((push.first ?? 0)*60.0).rounded())
 func paced(_ t:Double)->Double {
-    let nominal=source(t)
+    let baseTime=source(t)
+    let nominal=focusTiming?.mediaTime(t, nominal:baseTime) ?? baseTime
     guard !push.isEmpty else {return nominal}
     let index=Int((t*60.0).rounded())-firstPush
     if index<0 {return nominal}
@@ -313,7 +434,8 @@ func shot(_ t:Double)->CIImage {
         return inMove*(1-smooth((t-end)/release))
     }
     let list=focus(0.39,jane("open")+0.070,0.72,0.755)
-    let jTyping=focus(jane("typing")-0.65,jane("blur")-0.45,0.62,0.54)
+    let touch=focusTiming?.contact ?? jane("typing")
+    let jTyping=focus(touch-0.65,jane("blur")-0.45,0.62,0.54)
     let jReview=focus(jane("incoming")-0.28,jane("confirmed")+0.17,0.63,0.58)
     let jThank=focus(jane("received-thanks")-0.23,jane("back")-0.75,0.43,0.46)
     let aBanner=focus(alice("banner")-0.55,alice("ask")-0.012,0.56,0.55)
@@ -350,7 +472,7 @@ func shot(_ t:Double)->CIImage {
         }
         if dark {
             hit(jane("open"),0.50,0.49,0.038,0.038)
-            hit(jane("typing"),0.51,0.934,0.027,0.155)
+            hit(touch,0.51,0.934,0.027,0.155)
             hit(jane("send"),0.93,0.628,0.043,0.213,button:true)
             hit(jane("review"),0.50,0.834,0.039,0.217,button:true)
             hit(jane("confirmed"),0.50,0.833,0.035,0.239,button:true)
@@ -391,6 +513,12 @@ writer.add(input)
 precondition(writer.startWriting())
 writer.startSession(atSourceTime:.zero)
 let frames=Int(ceil(duration*60.0))
+var priorSample = -1.0
+for index in 0..<frames {
+    let current = paced(Double(index)/60.0)
+    precondition(current >= priorSample, "Source clock moved backward")
+    priorSample = current
+}
 for i in 0..<frames {
     autoreleasepool {
         let t=Double(i)/60

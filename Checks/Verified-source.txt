@@ -17,3 +17,5 @@ afd17e7dbf87abb18254b71216494790a51df829 submodules/TelegramPresentationData/Sou
 fc91a49dbf401be0ce70aeefcf6fd26df3e2b520 submodules/TelegramUI/Images.xcassets/Chat List/Tabs/IconContacts.imageset/ic_tb_contacts.pdf
 d57b870242f9d825834d072452a5ca43b6766d21 submodules/TelegramUI/Images.xcassets/Chat List/Tabs/IconChats.imageset/ic_tb_chats.pdf
 565bd2960af3ebc3aef9428d1fb892356a5a17a0 submodules/TelegramUI/Images.xcassets/Chat List/Tabs/IconSettings.imageset/ic_tb_settings.pdf
+af7436df0b1bce749576279037f4f547703b1ea2 submodules/TelegramUI/Images.xcassets/Chat/Input/Text/SendIcon.imageset/send.pdf
+cf7371e7706be7216df74b650594a0dda5c49c2d submodules/TelegramUI/Images.xcassets/Chat/Input/Media/EntityInputEmojiIcon.imageset/emoji.svg

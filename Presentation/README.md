@@ -21,7 +21,7 @@ xcrun simctl status_bar "$ALICE_UDID" clear
 
 ## Presentation timing
 
-[DynamicPerspective.swift](DynamicPerspective.swift) combines both continuous recordings on one playback clock. It can even out short bursts of opening transition frames. It accelerates typing by 2.5× for Jane and 2.2× for Alice and uses short speed ramps around taps. The phone tilts on the send and restore buttons. Touch indicators, bubbles, sheets and the Metal effect come from the app. The presentation is silent.
+[DynamicPerspective.swift](DynamicPerspective.swift) combines both continuous recordings on one playback clock. It can even out short bursts of opening transition frames. It accelerates typing by 2.5× for Jane and 2.2× for Alice and uses short speed ramps around taps. Jane taps the message field once. When the simulator pauses on its first keyboard launch, the renderer moves that pause before the touch. It samples the recorded keyboard motion at 60 fps, starting with the frame that shows the caret and the first upward movement together. If the motion cannot be identified, the renderer keeps the normal playback schedule. The phone tilts on the send and restore buttons. Touch indicators, bubbles, sheets and the Metal effect come from the app. The presentation is silent.
 
 To rerender from a new capture, set `CAPTURE` to the directory containing Jane.mp4, Jane.txt, Alice.mp4 and Alice.txt. The command writes to a new temporary directory.
 
@@ -37,4 +37,4 @@ To export the square 4K version from the same recordings, run
 "$work/render" "$CAPTURE" "$work/video-4K.mp4" 3840 --buttons-only
 ```
 
-The two exports use the same camera and playback timing. The 1440 × 1440 file uses H.264. The 3840 × 3840 version uses HEVC. The simulator sources are 1206 × 2622. Both videos run at 60 fps for 48.70 seconds. Timing may vary when recording another run.
+The two exports use the same camera and playback timing. The 1440 × 1440 file uses H.264. The 3840 × 3840 version uses HEVC. The simulator sources are 1206 × 2622. Both videos run at 60 fps for 47.90 seconds. Timing may vary when recording another run.

@@ -15,16 +15,16 @@ extension View {
             self.buttonStyle(.glassProminent).buttonBorderShape(.capsule)
         } else { self.buttonStyle(.borderedProminent).buttonBorderShape(.capsule) }
     }
-    @ViewBuilder func crCircleAction() -> some View {
+    @ViewBuilder func crSendSurface() -> some View {
+        let blue = Color(uiColor: UIColor { traits in
+            traits.userInterfaceStyle == .dark
+                ? UIColor(red:62.0/255,green:136.0/255,blue:247.0/255,alpha:1)
+                : UIColor.systemBlue
+        })
         if #available(iOS 26, *) {
-            self.buttonStyle(.plain)
-                .glassEffect(.regular.tint(Color(uiColor:UIColor { traits in
-                    traits.userInterfaceStyle == .dark
-                        ? UIColor(red:62.0/255,green:136.0/255,blue:247.0/255,alpha:1)
-                        : UIColor.systemBlue
-                })).interactive(), in:Circle())
+            self.glassEffect(.regular.tint(blue).interactive(), in: Capsule())
         } else {
-            self.buttonStyle(.plain).background(Color.crBlue,in:Circle())
+            self.background(blue, in: Capsule())
         }
     }
     func crCard() -> some View {

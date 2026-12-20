@@ -4,6 +4,14 @@ import UIKit
 @testable import ChatRestoreDemo
 
 final class ChatRestoreTests: XCTestCase {
+    @MainActor func testComposerArtwork() throws {
+        for (resource, size) in [("cr-send", 30.0), ("cr-emoji", 24.0)] {
+            let image = try XCTUnwrap(UIImage(named: resource))
+            XCTAssertEqual(image.size, CGSize(width: size, height: size))
+            XCTAssertEqual(image.renderingMode, .alwaysTemplate)
+        }
+    }
+
     @MainActor func testBundledMusicMessage() throws {
         let asset = try XCTUnwrap(NSDataAsset(name: "cr-voice"))
         let player = try AVAudioPlayer(data: asset.data)

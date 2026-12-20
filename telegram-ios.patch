@@ -8034,6 +8034,40 @@ rqk|)5;N*fHb9k=_wU=5jO-=s*8Kx4|X<H);)!J4X(7gd}+GqdS25BPu
 literal 0
 HcmV?d00001
 
+diff --git a/submodules/ChatListUI/ChatRestoreArt.xcassets/cr-emoji.imageset/Contents.json b/submodules/ChatListUI/ChatRestoreArt.xcassets/cr-emoji.imageset/Contents.json
+new file mode 100644
+index 0000000..f9ded87
+--- /dev/null
++++ b/submodules/ChatListUI/ChatRestoreArt.xcassets/cr-emoji.imageset/Contents.json
+@@ -0,0 +1,16 @@
++{
++  "images": [
++    {
++      "idiom": "universal",
++      "filename": "emoji.svg"
++    }
++  ],
++  "info": {
++    "version": 1,
++    "author": "xcode"
++  },
++  "properties": {
++    "template-rendering-intent": "template",
++    "preserves-vector-representation": true
++  }
++}
+diff --git a/submodules/ChatListUI/ChatRestoreArt.xcassets/cr-emoji.imageset/emoji.svg b/submodules/ChatListUI/ChatRestoreArt.xcassets/cr-emoji.imageset/emoji.svg
+new file mode 100644
+index 0000000..cf7371e
+--- /dev/null
++++ b/submodules/ChatListUI/ChatRestoreArt.xcassets/cr-emoji.imageset/emoji.svg
+@@ -0,0 +1,6 @@
++<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
++<path fill-rule="evenodd" clip-rule="evenodd" d="M12.0007 3.6307C7.37808 3.6307 3.6307 7.37808 3.6307 12.0007C3.6307 16.6233 7.37808 20.3707 12.0007 20.3707C16.6233 20.3707 20.3707 16.6233 20.3707 12.0007C20.3707 7.37808 16.6233 3.6307 12.0007 3.6307ZM1.9707 12.0007C1.9707 6.46129 6.46129 1.9707 12.0007 1.9707C17.5401 1.9707 22.0307 6.46129 22.0307 12.0007C22.0307 17.5401 17.5401 22.0307 12.0007 22.0307C6.46129 22.0307 1.9707 17.5401 1.9707 12.0007Z" fill="black"/>
++<ellipse cx="8.83407" cy="10.1528" rx="1.17391" ry="1.36957" fill="black" stroke="black" stroke-width="0.33"/>
++<ellipse cx="15.1739" cy="10.1528" rx="1.17391" ry="1.36957" fill="black" stroke="black" stroke-width="0.33"/>
++<path d="M15.5 14.5703C15.5 14.5703 14.3627 16.4996 12 16.4996C9.63727 16.4996 8.5 14.5703 8.5 14.5703" stroke="black" stroke-width="1.66" stroke-linecap="round"/>
++</svg>
 diff --git a/submodules/ChatListUI/ChatRestoreArt.xcassets/cr-flower.imageset/Contents.json b/submodules/ChatListUI/ChatRestoreArt.xcassets/cr-flower.imageset/Contents.json
 new file mode 100644
 index 0000000..7f3cce3
@@ -15013,6 +15047,111 @@ O^N1Z_%TQV^)c@J?J>S;=
 literal 0
 HcmV?d00001
 
+diff --git a/submodules/ChatListUI/ChatRestoreArt.xcassets/cr-send.imageset/Contents.json b/submodules/ChatListUI/ChatRestoreArt.xcassets/cr-send.imageset/Contents.json
+new file mode 100644
+index 0000000..fe4b0ad
+--- /dev/null
++++ b/submodules/ChatListUI/ChatRestoreArt.xcassets/cr-send.imageset/Contents.json
+@@ -0,0 +1,16 @@
++{
++  "images": [
++    {
++      "idiom": "universal",
++      "filename": "send.pdf"
++    }
++  ],
++  "info": {
++    "version": 1,
++    "author": "xcode"
++  },
++  "properties": {
++    "template-rendering-intent": "template",
++    "preserves-vector-representation": true
++  }
++}
+diff --git a/submodules/ChatListUI/ChatRestoreArt.xcassets/cr-send.imageset/send.pdf b/submodules/ChatListUI/ChatRestoreArt.xcassets/cr-send.imageset/send.pdf
+new file mode 100644
+index 0000000000000000000000000000000000000000..af7436df0b1bce749576279037f4f547703b1ea2
+GIT binary patch
+literal 4345
+zcmai1c{r5q+cwskNGnM+B?&Rcm|-aUHdz{FUt)&Ah#6*KvV@RITF5R!vP42;8S7Mt
+zvXpE?L`5PyS-+V|Z@usDIKKOj=Xjp;TJP(+@8>u#ag?^M3`ABDC?3RIKnO?<M8LQK
+zL7)>SKwxbg$<rNuL7U)ciX*#YL1ZEY3sO}DV)0HaC7}FY+9)EyiQ<SQf{y9pTs+W{
+zOef3*{%LxQ#57_-f0#r6GS_e?V~Kb)8Ow}|^~O13&**9Xa-oZ3$v|LTccxey>qv0I
+z{*oAC@h)UnkUR{o_zN)xL4QUek%?He2auXv5{pCa?h$Ap_$)-q0036?)t8N8*@`a9
+z+`AOyp1v!J4ZU^8u3EdDCc!&(v^j0nxpfYBk}aKf>@;C;b8(s4Ug8D5R8qPoELFg9
+zko?7{^Pxq-KuvCCV8EB;zRxKuX&Y>}@EqE5#LO+v(;e(j`)WJw5n1Hi+7yEDDigvD
+zzUK;{`-IFAeD)PpMlcc@_*S-)O`i!b2<)<|+CZ&T?V+yn$`&OH)-x<ehPR}u#|sGW
+zZ_z9hVLO3XR}lzkpzRUmXR9|m66msOD+AFtPdbj=32KS<0;Wa>d&29N3z0ZXs5I8A
+z-G3b?6!D$G8CtpXsLQD(eGwCQoQM_1N>x%bmTt7WNl6IJgJ<VyI@AerSAD;cyhW&y
+z%_A?*V}qWualYxbQ_9>;c2Mdz^;wxm+IJ8KwVLt!)U}PTbH5D|XybSh1aJ@H@Z_GX
+z6<!Ka-vK;a=T^(L6~uK#U7(w-^wJ3w+d|OVy#ogTuzTATf}r=fo`ggU0?PpS5P%%-
+zeFt6|=h;D#_+Zc$9utt%eQul<_bnkO4#**kMqz7qF0I=r-aY(V4{dz{=;hw4{v3rc
+z<?7T>)B1cbq79bKU%?-#zPru7O=2HcG<tvDR^j?sx!nsv9D^w8-UIwu^zlJks-i8o
+z1wCufdFik}hiFjdlmT@=7wX6z;3=Nx>JXFTrXVTc-tb*%@U$6|%xpJPj$FRZkcyC~
+z^rI#R+btFL8tFmXUc0Kz0Tl%A-WUj#)sD+JeJ`oKe^h03=iHuU>C2beYva+$a_)wl
+zM@6H<n&@{hZV;pR=6FEMzE2_o5oUG!(ISs8cI&$z_C8s<!*5I9m5FByXuZNWN(YSj
+zTrQL9xIQQ;L1g)TcK85&09`kQ=>fITQ@vDS8ow$K{Ot3f!L-D*$kN4C(kib;u!Fki
+zVa{FD(2~%@ntW-Io)L1o@rR^#MP8A8hQb{7k}ka7txhxa*Z0>te4C8CasT5H0B&2(
+zb#fv(MnQ8~-~4b=l+}o9Q7A3RKbe87K7COu4aF-tdFR-*_@bmUdga;|48Mc)Vv27$
+zHcyYho6Q<w&GXGwQ4)>9jed;<vGx-7Qi0~{v8(slHR@2onYAX}_fct{#%O)C_3d2O
+z{C(N+>6Y2lGt-G5%61typ_**2X5D#6HXMuUIJQ@(GovWm_6yvNZ(g2q{c@&Id-oG<
+zYruqrHQ3{n6|%=1VTiCP*ZfW^GUdv|WY?P`%_YwuGUT&oaKWG0Z*r}2RSGB^AGM!4
+zM@h@Al(L7}mzYr0=cD)Ay|R%(dK6ek^omiQROBoZ=a0|Rzr=M)2zCf4gGXdr?5WN}
+z9DJ5^Q!z`&suz&Rr2TIatrM#gafv)IFwWR5$F=;txLb@X#ns65Y>8b7SFd=l;1m0{
+zm@&~gCtsneB-PA}wBanV_MDEf&V+VYhh17yMql=d{>|)$w-Ilo+s8YSI=bH3=hkS{
+zoZAQn)CJ*gIe6CIYZ$CbyNxaz+D;dsdx@Eem9{Hq_-2H^*yE@;OdfU{t~_eF`vEel
+z=}>gvgU2~{ahGsmV=~b0mH|Tt@5a2=1CEofvI+(8gP2=FqSp;|PdYx+e2%%Qb3-TM
+zxwJt*^Rect*pspL`Cs#*^4;<-=f~u&<&*OI@-~VfB}2WY-3&WztC3>Y+4Ofh1s<>5
+zzn6x4eCsipi0z$tJYKYd`Q`vFB0Ns@Z1cI|l}+A<>4?{8(fnklcReF(*tx;G;imC|
+zF(wOY9H<OUj!r(Ud=m_}Zn3v5roPqb3L8H2@h~N`@<o{_C8lDm%!`rRpHeYiKFc`Y
+zpXwJ+J>r`@L;Z;RC^_Rk<KIfecsNmf(`f!xGgZD-F*FNmoS)i4`~20#oW+Ehl3BZN
+zePiL%+ot-)6`#FxBK1(dN(S<5M6UM(MuKhy%>-o`7{*<ReIgSUw+!xoIyWRAg008O
+z1cPpgl!2#AZkeEb+X|Wsn?qtPjt2_3i_i|0Nrdh%Iy&OiScz(FOK%(6`$GDNbVdCL
+zJ)Qogejwa0OfcL)?6??QmvP1P<{s@*-J$gQbhnHL7QO|H8shO@S!J-VXH0wUSF<kj
+zhXuyx0xm|b?th(F42h4QijRh*B7&3MUXzcjl*)TwYyKcQSUplcdy2Z-U+^Mi<3h55
+ztrvqzGgz%&y2|-9v?CM=FhI#t?~cY%k4y)gap;)7-!n2b@?wwwDZ`hDv?w`b_ubr>
+z#Jjz5&ats^M~!?=y-!sY2kz)}Ru_6GZ~a_hM2~nDbG%1ZsEPb4uW|L(-dGCU24WK*
+zK*}HMwL70$Fl)6q>^tW>x%`MvS-2FxuV=Kd&~5h<N$;~=&Q-6<lNw5w@QA{gG8k^0
+zfG|fqM-ZNd5zaSvw)97-RP_7!1*F)f93!}f&)yJIX;<M=@$-@CrFeFA`JY>#XMcF9
+z<5FuFqkde?as#zM|2kRLU!}946TaxMxMh)dlG5jwZdpjRn;xysTuC$-75^?ySS;uX
+z%zs-t*9iCkXaeARqKe*yEb}ZLShY<-siKCg+AVWT${)_G9U4emr%#3p-*6R`RGJyf
+z9vrQbdY}8rjsB&>vD-1BA*D04b8fY9weXR7Rq4HjX0IWyv8#i-`zhNg6bYEIKqq}Z
+zYWeEf_ALCy$o$#!92sf3CYgnU3Q97FwGW@;Q+ZlBlgE^sPxMVi)PZA+-ac4$&c5I=
+zYighw@dQ>>@-2Cz{1N<f=>vP2izf#jy*cM~?z_JUPodaT$A$WeZEx=4?nVm^gKv1}
+zkL|DC<28m~oS7VG2E-Mdn=U8jG-Q0PH;a2X(Utt@Zslv*0Fl0~J8M*#WK`3$_U`TZ
+z_kI4&L+0Zi4SgN~5i82e{mbBi=?c<E*_Fx2U@S*Kh&1;%J{^AKx9Q2q_ou5jmNh<w
+zBn-*$L-=P8N}iAk$eS)(zS<P6n^QHndZnxJRo0=?;d<p6;K0_UwOPwa=*!}c&%LeV
+zFFaoKN%$Yd*I0hXe8u)QCp6L2_H1PPV^_b#sr7Hr5PKo81?xHAg@SrTH^PmYl7K##
+zh{D>E-OI{^#qS5-swOWru6EB#uD+Q~$ZIWY#o8NIKMCMlTK0rvy%$vYF?9>h?GyPT
+z6B9yk-t!fLYB$7?0&lRdZ^R@fOYLme>QJ&(y{i$I5VMhV`s&Fo>doG4rU(5a4gnJb
+zTl|U;8iT1^ffhdd%AL-gZ+L3y24ic%v7!9rIj2bwbI)UIl?b^@-@W{I+Fx;p8P>M$
+z+A@55ZQBL*LXerh;FhsK;Wr!Avo+&3sqblp@u@N?<4~AKzW$C>(1YSIOtpUFZOSub
+zii*hXyoT$hw=F?PNS2s!$M&G>Wjb(@frisFF~^ja*VPbCHVgLJxb&W$gxsDUaN}_l
+zosE2Iohx!nyBLeJ{$hli>{a16{ro{6H(}Us*aiefYH4YrNmwTki>sai+5M)z@ZVZ2
+zqO3)5ClJqiq8+h6c(WD+#PV{6Np}C_yNZ9={J*4DiRI#NE(`FuV{}bKZ%622z_oM2
+zwz;dV*5jNn^r#NB!rIaGLGTJv-c<oAhooH_&2AiB94ls|ZqQVxzs=7tFGiK5ruqdQ
+zytn~bTWYD{FK3(*`_`ql0ae>>Z*RZU{c>d_AU4je_vD>a2zUOlcf_OJ{hy#$sRoRC
+z(yZmmTE+d?FSo^>jzqydl&VCJ@kDg%^LzJZphGerocLP&>{k8oy|l>ft&gtx7ncB4
+z94=T71tnxWGYju`{gNU1d4#GmZfV*jQy5e<V2O_w&7*fNCPi+q35nJJMvJ*F{&m#h
+z9rp6J*CIRX90%X|29nNUP7sM2p2EsinzVRK&Y*CDwTqwf8|9eW{7=m<QHmK1tppNA
+zCR6<bn*9#R&4o8qb;nyvlLQ;K#doOC0JDlzj<+^YIn2W+#d3;P7*h6Eg2lHoN?3x_
+z=g@A`5yp$!lm`GwJ4@2SORq4iQTz!nnJo4T_*g4Fji{q2{)LExTW<!m8eN(4suYBG
+z@V1H1Jw{5rI$Cjo8oTm|yU;rtVkPZc`K5;+N2vRJuc-ARA<Rf_`-4ayvID_F9D;Sh
+zyU`bP(&)JBQ2?_~N03%0WdOsX8N<?&Q%Mt2Nw3x19~O^$IgL!zndKN4*IJwAWLylU
+zJ-WH?Bd`R@ekV~ao$Is!cfIMGtse%GUh(UyGhzf=AFP8UP_=692pLVAkUkOWR|Z#z
+z18x_?qgvvc<8EK+HTX3RO`7D_SER)C9X<lW+*+#6e2fGOit^Ni&7jy!#d`Jn^29Q6
+z&1;QEX7AYi|F{&aL-%t4gdyaApLWD=ly%xQ@OT251hTRFHFB9=@MI2cD74GwRAz*A
+z!l5+@RFDlwPFC*6`sW4u8~W#M)6*F&i9jJbVo4y@{bC({)&!|Vz>~3fW<=Hn+5}N(
+zA`=5a<bGj)%#}Z|f2LRioD(xy5Ni*t8@%b0!m|F)4oFPoPgj2r#O64x50;1`Vx6(f
+z=&U?h^39ZxcxM8LH4|?FhG@JC=ol8iISR8%#5CDVnYFi{wbMeA(e4D7zhhIGVSsWV
+zh&=FT30Y4N90r5JK+b%>F$nWd^FxCF2ZJ-S`WFU~Xa4T~#^jYC|Iw3Ig8mOZMdqgd
+zWsCT)KPa4;-@o*raQXk(LKP9r?*8o$s-*ZwE@UDa=Z+-;S%(d&&FtMVd3lJfoT5Aw
+wstA>n{P*XNo`TO12+W55?g#iR&KJun9<!SyGMY&KQBEiV0RxJQ>zvm8KXz?qdH?_b
+
+literal 0
+HcmV?d00001
+
 diff --git a/submodules/ChatListUI/ChatRestoreArt.xcassets/cr-tab-Chats.imageset/Contents.json b/submodules/ChatListUI/ChatRestoreArt.xcassets/cr-tab-Chats.imageset/Contents.json
 new file mode 100644
 index 0000000..60e2d0a
@@ -18108,7 +18247,7 @@ index 044aa75..b25272c 100644
                      return generateTintedImage(image: UIImage(bundleImageName: "Chat/Context Menu/Edit"), color: theme.contextMenu.primaryColor)
 diff --git a/submodules/ChatListUI/Sources/ChatRestore/CRMotion.swift b/submodules/ChatListUI/Sources/ChatRestore/CRMotion.swift
 new file mode 100644
-index 0000000..f9f4f7e
+index 0000000..965c494
 --- /dev/null
 +++ b/submodules/ChatListUI/Sources/ChatRestore/CRMotion.swift
 @@ -0,0 +1,435 @@
@@ -18130,16 +18269,16 @@ index 0000000..f9f4f7e
 +            self.buttonStyle(.glassProminent).buttonBorderShape(.capsule)
 +        } else { self.buttonStyle(.borderedProminent).buttonBorderShape(.capsule) }
 +    }
-+    @ViewBuilder func crCircleAction() -> some View {
++    @ViewBuilder func crSendSurface() -> some View {
++        let blue = Color(uiColor: UIColor { traits in
++            traits.userInterfaceStyle == .dark
++                ? UIColor(red:62.0/255,green:136.0/255,blue:247.0/255,alpha:1)
++                : UIColor.systemBlue
++        })
 +        if #available(iOS 26, *) {
-+            self.buttonStyle(.plain)
-+                .glassEffect(.regular.tint(Color(uiColor:UIColor { traits in
-+                    traits.userInterfaceStyle == .dark
-+                        ? UIColor(red:62.0/255,green:136.0/255,blue:247.0/255,alpha:1)
-+                        : UIColor.systemBlue
-+                })).interactive(), in:Circle())
++            self.glassEffect(.regular.tint(blue).interactive(), in: Capsule())
 +        } else {
-+            self.buttonStyle(.plain).background(Color.crBlue,in:Circle())
++            self.background(blue, in: Capsule())
 +        }
 +    }
 +    func crCard() -> some View {
@@ -18809,10 +18948,10 @@ index 0000000..d757291
 +#endif
 diff --git a/submodules/ChatListUI/Sources/ChatRestore/CRScreens.swift b/submodules/ChatListUI/Sources/ChatRestore/CRScreens.swift
 new file mode 100644
-index 0000000..3d40ff7
+index 0000000..fe3edec
 --- /dev/null
 +++ b/submodules/ChatListUI/Sources/ChatRestore/CRScreens.swift
-@@ -0,0 +1,775 @@
+@@ -0,0 +1,790 @@
 +#if CHAT_RESTORE_DEMO && targetEnvironment(simulator)
 +import SwiftUI
 +
@@ -19225,33 +19364,48 @@ index 0000000..3d40ff7
 +    }
 +    @ScaledMetric(relativeTo:.body) private var messageLine: CGFloat = 21
 +    var composer: some View {
-+        HStack(spacing:7) {
-+            Image(systemName:"paperclip").font(.system(size:21)).frame(width:44,height:44).crGlass(Circle()).accessibilityHidden(true)
-+            TextField("",text:$s.draft,axis:.vertical)
-+                .font(.body).accessibilityLabel("Message").accessibilityIdentifier("message").focused($typing)
-+                .lineLimit(1...(s.draft.isEmpty ? 1 : 4)).autocorrectionDisabled(movie)
-+                .keyboardType(movie ? .asciiCapable : .default)
-+                .textInputAutocapitalization(.sentences)
-+                .frame(height:s.draft.isEmpty ? max(22,messageLine) : nil,alignment:.leading)
-+                .clipped()
-+                .padding(.vertical,10).frame(maxWidth:.infinity,minHeight:44,alignment:.leading)
-+                .overlay(alignment:.leading) {
-+                    if s.draft.isEmpty {
-+                        Text("Message").font(.body).lineLimit(1).accessibilityIdentifier("hint")
-+                            .foregroundStyle(Color(uiColor:.placeholderText)).allowsHitTesting(false)
-+                            .accessibilityHidden(true).transition(.identity)
++        let canSend = !s.draft.trimmingCharacters(in:.whitespacesAndNewlines).isEmpty
++        return HStack(alignment:.bottom, spacing:6) {
++            Image(systemName:"paperclip").font(.system(size:21))
++                .frame(width:40,height:40).crGlass(Circle()).accessibilityHidden(true)
++            HStack(alignment:.bottom, spacing:0) {
++                TextField("",text:$s.draft,axis:.vertical)
++                    .font(.body).accessibilityLabel("Message").accessibilityIdentifier("message").focused($typing)
++                    .lineLimit(1...(s.draft.isEmpty ? 1 : 4)).autocorrectionDisabled(movie)
++                    .keyboardType(movie ? .asciiCapable : .default)
++                    .textInputAutocapitalization(.sentences)
++                    .frame(height:s.draft.isEmpty ? max(22,messageLine) : nil,alignment:.leading)
++                    .clipped()
++                    .padding(.vertical,6).frame(minHeight:40,alignment:.leading)
++                    .overlay(alignment:.leading) {
++                        if s.draft.isEmpty {
++                            Text("Message").font(.body).lineLimit(1).accessibilityIdentifier("hint")
++                                .foregroundStyle(Color(uiColor:.placeholderText)).allowsHitTesting(false)
++                                .accessibilityHidden(true).transition(.identity)
++                        }
 +                    }
++                    .padding(.leading,13).padding(.trailing,6)
++                Image("cr-emoji").renderingMode(.template).resizable()
++                    .foregroundStyle(.secondary).frame(width:24,height:24)
++                    .frame(width:46,height:40).allowsHitTesting(false).accessibilityHidden(true)
++                if canSend {
++                    Button { s.act(.send) } label: {
++                        Image("cr-send").renderingMode(.template).resizable()
++                            .frame(width:30,height:30).foregroundStyle(.white)
++                            .frame(width:40,height:34).crSendSurface()
++                            .frame(width:44,height:44).contentShape(Rectangle())
++                    }
++                    .buttonStyle(.plain)
++                    .padding(.vertical,-2).padding(.leading,-2).padding(.trailing,1)
++                    .accessibilityIdentifier("send").accessibilityLabel("Send")
 +                }
-+                .padding(.horizontal,13)
-+                .crGlass(RoundedRectangle(cornerRadius:22))
-+            if s.draft.trimmingCharacters(in:.whitespacesAndNewlines).isEmpty {
-+                Image(systemName:"mic").font(.system(size:21)).frame(width:44,height:44).crGlass(Circle()).accessibilityHidden(true)
-+            } else {
-+                Button { s.act(.send) } label: {
-+                    Image(systemName:"arrow.up").font(.system(size:22,weight:.semibold)).foregroundStyle(.white).frame(width:44,height:44).contentShape(Circle())
-+                }.crCircleAction().accessibilityIdentifier("send").accessibilityLabel("Send")
 +            }
-+        }.padding(.horizontal,11).padding(.vertical,5)
++            .crGlass(RoundedRectangle(cornerRadius:20,style:.continuous))
++            if !canSend {
++                Image(systemName:"mic").font(.system(size:21))
++                    .frame(width:40,height:40).crGlass(Circle()).accessibilityHidden(true)
++            }
++        }.padding(.horizontal,8).padding(.vertical,6)
 +    }
 +
 +    func height(_ m: CRStore.Modal) -> CGFloat {

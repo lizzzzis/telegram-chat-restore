@@ -121,7 +121,7 @@ final class ChatRestoreUITests: XCTestCase {
         let field = app.descendants(matching:.any).matching(identifier:"message").firstMatch
         XCTAssertTrue(field.isHittable || field.wait(for:\.isHittable,toEqual:true,timeout:6))
         let idleHeight = field.frame.height
-        field.press(forDuration:0.23)
+        field.tap()
         let kb = app.keyboards.firstMatch
         let initial = kb.keys[shouting ? "T" : "Y"]
         XCTAssertTrue(initial.isHittable || initial.wait(for:\.isHittable,toEqual:true,timeout:7),
@@ -224,8 +224,16 @@ final class ChatRestoreUITests: XCTestCase {
         let tip=app.staticTexts.matching(NSPredicate(format:"label BEGINSWITH 'Speed up your typing'")).firstMatch
         if tip.waitForExistence(timeout:1.6), app.buttons["Continue"].exists { app.buttons["Continue"].tap() }
         photo("08-English-Keyboard")
+        XCTAssertFalse(app.buttons["send"].exists)
         app.typeText("Still here!")
+        let send = app.buttons["send"]
+        XCTAssertTrue(send.waitForExistence(timeout:2))
+        XCTAssertTrue(send.isHittable)
+        XCTAssertGreaterThanOrEqual(send.frame.width, 44)
+        XCTAssertGreaterThanOrEqual(send.frame.height, 44)
+        XCTAssertLessThan(abs(send.frame.midY - editor.frame.midY), 4)
         press("send")
+        XCTAssertTrue(send.waitForNonExistence(timeout:2))
         XCTAssertTrue(app.staticTexts["Still here!"].waitForExistence(timeout:4))
     }
 }

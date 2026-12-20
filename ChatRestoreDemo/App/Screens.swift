@@ -409,33 +409,48 @@ struct CRRoot: View {
     }
     @ScaledMetric(relativeTo:.body) private var messageLine: CGFloat = 21
     var composer: some View {
-        HStack(spacing:7) {
-            Image(systemName:"paperclip").font(.system(size:21)).frame(width:44,height:44).crGlass(Circle()).accessibilityHidden(true)
-            TextField("",text:$s.draft,axis:.vertical)
-                .font(.body).accessibilityLabel("Message").accessibilityIdentifier("message").focused($typing)
-                .lineLimit(1...(s.draft.isEmpty ? 1 : 4)).autocorrectionDisabled(movie)
-                .keyboardType(movie ? .asciiCapable : .default)
-                .textInputAutocapitalization(.sentences)
-                .frame(height:s.draft.isEmpty ? max(22,messageLine) : nil,alignment:.leading)
-                .clipped()
-                .padding(.vertical,10).frame(maxWidth:.infinity,minHeight:44,alignment:.leading)
-                .overlay(alignment:.leading) {
-                    if s.draft.isEmpty {
-                        Text("Message").font(.body).lineLimit(1).accessibilityIdentifier("hint")
-                            .foregroundStyle(Color(uiColor:.placeholderText)).allowsHitTesting(false)
-                            .accessibilityHidden(true).transition(.identity)
+        let canSend = !s.draft.trimmingCharacters(in:.whitespacesAndNewlines).isEmpty
+        return HStack(alignment:.bottom, spacing:6) {
+            Image(systemName:"paperclip").font(.system(size:21))
+                .frame(width:40,height:40).crGlass(Circle()).accessibilityHidden(true)
+            HStack(alignment:.bottom, spacing:0) {
+                TextField("",text:$s.draft,axis:.vertical)
+                    .font(.body).accessibilityLabel("Message").accessibilityIdentifier("message").focused($typing)
+                    .lineLimit(1...(s.draft.isEmpty ? 1 : 4)).autocorrectionDisabled(movie)
+                    .keyboardType(movie ? .asciiCapable : .default)
+                    .textInputAutocapitalization(.sentences)
+                    .frame(height:s.draft.isEmpty ? max(22,messageLine) : nil,alignment:.leading)
+                    .clipped()
+                    .padding(.vertical,6).frame(minHeight:40,alignment:.leading)
+                    .overlay(alignment:.leading) {
+                        if s.draft.isEmpty {
+                            Text("Message").font(.body).lineLimit(1).accessibilityIdentifier("hint")
+                                .foregroundStyle(Color(uiColor:.placeholderText)).allowsHitTesting(false)
+                                .accessibilityHidden(true).transition(.identity)
+                        }
                     }
+                    .padding(.leading,13).padding(.trailing,6)
+                Image("cr-emoji").renderingMode(.template).resizable()
+                    .foregroundStyle(.secondary).frame(width:24,height:24)
+                    .frame(width:46,height:40).allowsHitTesting(false).accessibilityHidden(true)
+                if canSend {
+                    Button { s.act(.send) } label: {
+                        Image("cr-send").renderingMode(.template).resizable()
+                            .frame(width:30,height:30).foregroundStyle(.white)
+                            .frame(width:40,height:34).crSendSurface()
+                            .frame(width:44,height:44).contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
+                    .padding(.vertical,-2).padding(.leading,-2).padding(.trailing,1)
+                    .accessibilityIdentifier("send").accessibilityLabel("Send")
                 }
-                .padding(.horizontal,13)
-                .crGlass(RoundedRectangle(cornerRadius:22))
-            if s.draft.trimmingCharacters(in:.whitespacesAndNewlines).isEmpty {
-                Image(systemName:"mic").font(.system(size:21)).frame(width:44,height:44).crGlass(Circle()).accessibilityHidden(true)
-            } else {
-                Button { s.act(.send) } label: {
-                    Image(systemName:"arrow.up").font(.system(size:22,weight:.semibold)).foregroundStyle(.white).frame(width:44,height:44).contentShape(Circle())
-                }.crCircleAction().accessibilityIdentifier("send").accessibilityLabel("Send")
             }
-        }.padding(.horizontal,11).padding(.vertical,5)
+            .crGlass(RoundedRectangle(cornerRadius:20,style:.continuous))
+            if !canSend {
+                Image(systemName:"mic").font(.system(size:21))
+                    .frame(width:40,height:40).crGlass(Circle()).accessibilityHidden(true)
+            }
+        }.padding(.horizontal,8).padding(.vertical,6)
     }
 
     func height(_ m: CRStore.Modal) -> CGFloat {
