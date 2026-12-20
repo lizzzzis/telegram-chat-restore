@@ -29,7 +29,7 @@ struct CRRoot: View {
                             .accessibilityHidden(inChat).allowsHitTesting(!inChat)
                             .transition(.identity)
                     }
-                    thread.padding(.top,54).background { CRPaper() }.id(s.person)
+                    thread(bottomInset: frame.safeAreaInsets.bottom).padding(.top,54).background { CRPaper() }.id(s.person)
                         .offset(x:slideChat || motion ? 0 : frame.size.width)
                         .opacity(motion && !slideChat ? 0 : 1)
                         .allowsHitTesting(inChat).accessibilityHidden(!inChat)
@@ -235,7 +235,7 @@ struct CRRoot: View {
             }
             .contextMenu { if canSwipe { Button("Delete Chat",role:.destructive) { s.act(.remove) } } }
     }
-    var thread: some View {
+    private func thread(bottomInset: CGFloat) -> some View {
         VStack(spacing:0) {
             if s.displayedPrompt && s.showBanner {
                 Button { s.act(.ask) } label: {
@@ -267,7 +267,7 @@ struct CRRoot: View {
                     }.padding(.horizontal,13).frame(minHeight:51).crGlass(RoundedRectangle(cornerRadius:17),interactive:true)
                 }.buttonStyle(CRPress(scale:0.985)).accessibilityIdentifier("suggest").padding(.horizontal,15)
             }
-            composer
+            composer(bottomInset: bottomInset)
         }
     }
     // The request occupies the same scroll content as the bubbles above it.
@@ -408,7 +408,10 @@ struct CRRoot: View {
             .background { CRRequestSurface() }
     }
     @ScaledMetric(relativeTo:.body) private var messageLine: CGFloat = 21
-    var composer: some View {
+    private func composer(bottomInset: CGFloat) -> some View {
+        // Follow the safe area, so focus alone cannot move the bar before the
+        // keyboard starts rising. The iPhone 17 Pro resting margin is 28 pt.
+        let resting = bottomInset > 0 && bottomInset <= 44
         let canSend = !s.draft.trimmingCharacters(in:.whitespacesAndNewlines).isEmpty
         return HStack(alignment:.bottom, spacing:6) {
             Image(systemName:"paperclip").font(.system(size:21))
@@ -450,7 +453,10 @@ struct CRRoot: View {
                 Image(systemName:"mic").font(.system(size:21))
                     .frame(width:40,height:40).crGlass(Circle()).accessibilityHidden(true)
             }
-        }.padding(.horizontal,8).padding(.vertical,6)
+        }
+        .padding(.horizontal, resting ? 26 : 8)
+        .padding(.top, resting ? 13 : 6)
+        .padding(.bottom, resting ? 28 - bottomInset : 6)
     }
 
     func height(_ m: CRStore.Modal) -> CGFloat {

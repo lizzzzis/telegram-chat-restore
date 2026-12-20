@@ -293,8 +293,14 @@ func readPush(_ hit:Double) throws -> [Double] {
     let reader=try AVAssetReader(asset:source)
     let stream=AVAssetReaderTrackOutput(track:source.tracks(withMediaType:.video).first!,
         outputSettings:[kCVPixelBufferPixelFormatTypeKey as String:kCVPixelFormatType_420YpCbCr8BiPlanarVideoRange])
-    reader.timeRange=CMTimeRange(start:CMTime(seconds:hit-0.085,preferredTimescale:60000),
-                                 duration:CMTime(seconds:0.605,preferredTimescale:60000))
+    // The test logs the tap before the simulator displays the first moving
+    // frame. Allow for that latency independently of the 0.43 s animation.
+    let maxStartDelay = 0.16
+    let maxSlideDuration = 0.50
+    reader.timeRange = CMTimeRange(
+        start: CMTime(seconds: hit - 0.085, preferredTimescale: 60000),
+        end: CMTime(seconds: hit + maxStartDelay + maxSlideDuration, preferredTimescale: 60000)
+    )
     reader.add(stream)
     guard reader.startReading() else { return [] }
     var samples=[Double](), last=[Int]()
@@ -317,9 +323,16 @@ func readPush(_ hit:Double) throws -> [Double] {
             last=row
         }
     }
+    // Validate the interval between visible steps, independent of tap latency.
+    // The order and easing come from the captured UI. Only drop repeated frames.
+    guard reader.status == .completed, (21...28).contains(samples.count),
+          let start = samples.first, let finish = samples.last,
+          start - hit <= maxStartDelay, finish - start <= maxSlideDuration,
+          abs((finish - start) - Double(samples.count - 1) / 60) <= 0.080 else {
+        print("Opening slide not detected reliably. Keeping the original timestamps.")
+        return []
+    }
     for (sample,score) in zip(samples,scores) {print("Slide",sample,score)}
-    guard (21...28).contains(samples.count),let start=samples.first,let finish=samples.last,
-          start<hit+0.110,finish<hit+0.51 else {return []}
     return samples
 }
 // Detect the caret and distinct positions of the iOS keyboard in Jane's recording.
@@ -351,9 +364,9 @@ func readKeyboard(_ url: URL, hit: Double, firstKey: Double) throws -> KeyboardF
         // Portrait iPhone 17 Pro. Measure the vertical accent stroke at the start of the composer.
         var height = 0
         if caret == nil {
-            for x in 200...265 {
+            for x in 200...275 {
                 var n = 0
-                for y in 2340...2490 {
+                for y in 2340...2520 {
                     let p = base.advanced(by: y * pitch + x * 4)
                     if Int(p[0]) > 155 && Int(p[0]) - Int(p[2]) > 105 && Int(p[0]) - Int(p[1]) > 38 { n += 1 }
                 }
@@ -443,7 +456,10 @@ if let timing = focusTiming {
 }
 
 let push=try readPush(jTime("open"))
-let firstPush=Int(((push.first ?? 0)*60.0).rounded())
+let firstPush = Int((edit(push.first ?? 0) * 60).rounded())
+if !push.isEmpty {
+    print("Opening slide at 60 fps", firstPush, firstPush + push.count - 1, "steps", push.count)
+}
 func paced(_ t:Double)->Double {
     let baseTime=source(t)
     let nominal=focusTiming?.mediaTime(t, nominal:baseTime) ?? baseTime

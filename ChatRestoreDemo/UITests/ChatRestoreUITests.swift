@@ -220,10 +220,20 @@ final class ChatRestoreUITests: XCTestCase {
         openAfterArrival()
         let editor = app.descendants(matching:.any).matching(identifier:"message").firstMatch
         XCTAssertTrue(editor.waitForExistence(timeout:4))
+        let screen = app.windows.firstMatch.frame
+        let restingFrame = editor.frame
+        if screen.width == 402 && screen.height == 874 {
+            XCTAssertEqual(screen.maxY - restingFrame.midY, 48, accuracy: 1)
+            XCTAssertEqual(restingFrame.minX - screen.minX, 85, accuracy: 1)
+        }
         editor.tap()
         let tip=app.staticTexts.matching(NSPredicate(format:"label BEGINSWITH 'Speed up your typing'")).firstMatch
         if tip.waitForExistence(timeout:1.6), app.buttons["Continue"].exists { app.buttons["Continue"].tap() }
         photo("08-English-Keyboard")
+        if screen.width == 402 && screen.height == 874 && app.keyboards.firstMatch.exists {
+            XCTAssertEqual(restingFrame.minX - editor.frame.minX, 18, accuracy: 1)
+            XCTAssertLessThan(editor.frame.maxY, app.keyboards.firstMatch.frame.minY)
+        }
         XCTAssertFalse(app.buttons["send"].exists)
         app.typeText("Still here!")
         let send = app.buttons["send"]
